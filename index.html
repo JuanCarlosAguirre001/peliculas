@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMaster - Tu Catálogo Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link   href="./style.css" rel="stylesheet"/>
+
+    </head>
+<body class="min-h-screen">
+
+    <nav class="sticky top-0 z-50 glass px-6 py-4 flex justify-between items-center">
+        <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400 cursor-pointer" onclick="showView('home')">
+            CineMaster
+        </h1>
+        <div class="flex space-x-6">
+            <button onclick="showView('home')" class="hover:text-indigo-400 transition">Inicio</button>
+
+        </div>
+    </nav>
+
+
+    <section id="home-view" class="view-transition p-8 max-w-7xl mx-auto">
+        <header class="mb-12">
+            <h2 class="text-4xl font-bold mb-2">Tendencias Ahora</h2>
+            <p class="text-slate-400">Desliza para explorar las películas más destacadas.</p>
+        </header>
+
+        <div class="carousel-container glass shadow-2xl">
+            <div id="carousel-track" class="carousel-track">
+
+            </div>
+
+            <button onclick="moveCarousel(-1)" class="nav-btn absolute left-4 top-1/2 -translate-y-1/2 size-16 rounded-full flex items-center justify-center z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <button onclick="moveCarousel(1)" class="nav-btn absolute right-4 top-1/2 -translate-y-1/2 size-16 rounded-full flex items-center justify-center z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+            </button>
+
+
+            <div id="carousel-dots" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex space-x-2">
+    
+            </div>
+        </div>
+    </section>
+
+
+    <section id="detail-view" class="view-transition hidden p-8 max-w-5xl mx-auto min-h-[80vh] flex items-center">
+        <div id="movie-content" class="glass rounded-3xl overflow-hidden flex flex-col md:flex-row w-full shadow-2xl">
+    
+        </div>
+    </section>
+
+    <script src="./accions.js" ></script>
+</body>
+</html>
